@@ -1,0 +1,15 @@
+services:
+  vigil:
+    build: .
+    container_name: vigil
+    restart: unless-stopped
+    ports:
+      - "7480:7480"
+      - "7442:7442" # UniFi camera management WebSocket (needed for UniFi adoption)
+      - "17550:17550" # UniFi camera video push (needed for UniFi adoption)
+    environment:
+      - TZ=America/Denver # your local time zone
+      # LAN IP of this Docker host that UniFi cameras can reach (needed for direct adoption):
+      # - VIGIL_UNIFI_ADVERTISE_HOST=192.168.1.100
+    volumes:
+      - ./data:/data # database, recordings, thumbnails

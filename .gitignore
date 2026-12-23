@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+data/
+*.log
+*.pid
+.env
+.env.*
+.DS_Store
